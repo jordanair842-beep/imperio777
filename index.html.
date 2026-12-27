@@ -1,256 +1,210 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IMPERIO777</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenidos a IMPERIO777 | Mak Tub</title>
+  <style>
+    :root {
+      --bg-dark: #09090d;
+      --card-bg: rgba(18, 18, 26, 0.88);
+      --gold: #f5c451;
+      --gold-bright: #ffe28a;
+      --emerald: #25d366;
+      --text: #f5f5f7;
+      --muted: #b5b5c3;
+      --border: rgba(245, 196, 81, 0.28);
+    }
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body{
-  min-height:100vh;
-  font-family:Arial,sans-serif;
-  color:white;
-  background:#080706;
-  overflow-x:hidden;
-}
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(245, 196, 81, 0.20), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.16), transparent 45%),
+        linear-gradient(160deg, #07070a 0%, #120f1c 55%, #09090d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-/* FONDO CASINO */
-.background{
-  position:fixed;
-  inset:0;
-  z-index:-3;
-  background:
-    linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.85)),
-    url("https://images.unsplash.com/photo-1606167668584-78701c57f13d?auto=format&fit=crop&w=1800&q=85");
-  background-size:cover;
-  background-position:center;
-}
+    /* Fondo decorativo con máquinas tragamonedas SVG */
+    .slots-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      opacity: 0.14;
+    }
 
-/* LUCES */
-.glow{
-  position:fixed;
-  inset:0;
-  z-index:-2;
-  pointer-events:none;
-  background:
-    radial-gradient(circle at 50% 15%,rgba(255,190,70,.18),transparent 40%),
-    radial-gradient(circle at 10% 80%,rgba(160,90,20,.12),transparent 35%);
-}
+    .slot-machine {
+      position: absolute;
+      width: 170px;
+      height: auto;
+      filter: drop-shadow(0 0 18px rgba(245, 196, 81, 0.25));
+    }
 
-/* DESTELLOS */
-.lights{
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background-image:
-    radial-gradient(circle,#f5d88b 1px,transparent 2px);
-  background-size:90px 90px;
-  opacity:.25;
-  animation:destello 6s linear infinite;
-}
+    .slot-1 { top: 6%; left: -24px; transform: rotate(-12deg); }
+    .slot-2 { top: 14%; right: -28px; transform: rotate(14deg); }
+    .slot-3 { bottom: 8%; left: 6%; transform: rotate(9deg); }
+    .slot-4 { bottom: 10%; right: 5%; transform: rotate(-11deg); }
 
-@keyframes destello{
-  to{background-position:90px 90px}
-}
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
 
-/* CONTENEDOR */
-.container{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px 18px;
-}
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
 
-/* PANEL */
-.card{
-  width:100%;
-  max-width:460px;
-  padding:35px 25px;
-  text-align:center;
-  border-radius:22px;
-  background:rgba(8,8,8,.82);
-  border:1px solid rgba(235,194,102,.5);
-  box-shadow:
-    0 0 45px rgba(0,0,0,.8),
-    0 0 25px rgba(218,166,65,.12);
-  backdrop-filter:blur(12px);
-}
+    .slot-banner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
 
-/* RULETA DECORATIVA */
-.ruleta{
-  width:125px;
-  height:125px;
-  margin:0 auto 24px;
-  border-radius:50%;
-  padding:7px;
-  background:linear-gradient(135deg,#fff0a8,#a66c17,#ffe59a);
-  box-shadow:0 0 25px rgba(255,194,70,.3);
-  animation:girar 22s linear infinite;
-}
+    h1 {
+      font-size: clamp(1.7rem, 6vw, 2.25rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #fff5cc 0%, var(--gold) 50%, #d4941a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
 
-.ruleta-interior{
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  border:4px solid #f7d77c;
-  background:
-    repeating-conic-gradient(
-      #a51d24 0deg 15deg,
-      #151515 15deg 30deg,
-      #c99a36 30deg 45deg
-    );
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
 
-.ruleta-centro{
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  background:radial-gradient(circle,#fff0ae,#b47b22,#5c330b);
-  border:3px solid #fce7a0;
-  box-shadow:0 0 12px #e9bd57;
-}
+    .perks {
+      display: grid;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
 
-@keyframes girar{
-  to{transform:rotate(360deg)}
-}
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.92rem;
+    }
 
-/* MARCA */
-.etiqueta{
-  color:#d9bd78;
-  font-size:11px;
-  letter-spacing:5px;
-  margin-bottom:13px;
-}
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: #07130b;
+      background: linear-gradient(135deg, #48f084 0%, var(--emerald) 100%);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
 
-h1{
-  font-size:clamp(43px,10vw,68px);
-  font-weight:900;
-  letter-spacing:2px;
-  line-height:1;
-  color:#f4d58a;
-  text-shadow:0 2px 15px rgba(230,180,80,.3);
-}
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(37, 211, 102, 0.48);
+    }
 
-.linea{
-  width:90px;
-  height:2px;
-  margin:22px auto;
-  background:linear-gradient(90deg,transparent,#e7bd68,transparent);
-}
+    .secondary-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
 
-h2{
-  font-size:24px;
-  text-transform:uppercase;
-  margin-bottom:15px;
-}
+    .secondary-link:hover {
+      text-decoration: underline;
+    }
 
-.descripcion{
-  font-size:16px;
-  line-height:1.6;
-  color:#dedede;
-  margin-bottom:16px;
-}
-
-.bono{
-  color:#f3d184;
-  font-size:17px;
-  font-weight:bold;
-  margin-bottom:28px;
-}
-
-/* WHATSAPP */
-.boton{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  width:100%;
-  padding:19px;
-  border-radius:13px;
-  background:linear-gradient(135deg,#29df70,#079e46);
-  color:white;
-  text-decoration:none;
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:1px;
-  box-shadow:0 7px 25px rgba(37,211,102,.28);
-  animation:latido 2.8s ease-in-out infinite;
-}
-
-@keyframes latido{
-  50%{box-shadow:0 7px 35px rgba(37,211,102,.55)}
-}
-
-.boton span{
-  font-size:28px;
-}
-
-.pie{
-  margin-top:23px;
-  font-size:11px;
-  letter-spacing:4px;
-  color:#a99a7c;
-}
-
-@media(max-width:480px){
-  .card{padding:30px 20px}
-  h2{font-size:21px}
-  .descripcion{font-size:15px}
-}
-</style>
+    .footer {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+  </style>
 </head>
-
 <body>
+  <!-- Máquinas tragamonedas decorativas de fondo -->
+  <div class="slots-bg" aria-hidden="true">
+    <svg class="slot-machine slot-1" viewBox="0 0 160 210" fill="none">
+      <rect x="20" y="28" width="104" height="158" rx="18" stroke="#f5c451" stroke-width="5"/>
+      <rect x="34" y="56" width="76" height="58" rx="8" stroke="#f5c451" stroke-width="4"/>
+      <line x1="59" y1="56" x2="59" y2="114" stroke="#f5c451" stroke-width="3"/>
+      <line x1="85" y1="56" x2="85" y2="114" stroke="#f5c451" stroke-width="3"/>
+      <path d="M124 92H138V54" stroke="#f5c451" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="138" cy="48" r="9" fill="#f5c451"/>
+      <rect x="32" y="132" width="80" height="34" rx="8" stroke="#f5c451" stroke-width="4"/>
+    </svg>
+    <svg class="slot-machine slot-2" viewBox="0 0 160 210" fill="none">
+      <rect x="20" y="28" width="104" height="158" rx="18" stroke="#f5c451" stroke-width="5"/>
+      <rect x="34" y="56" width="76" height="58" rx="8" stroke="#f5c451" stroke-width="4"/>
+      <line x1="59" y1="56" x2="59" y2="114" stroke="#f5c451" stroke-width="3"/>
+      <line x1="85" y1="56" x2="85" y2="114" stroke="#f5c451" stroke-width="3"/>
+      <path d="M124 92H138V54" stroke="#f5c451" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="138" cy="48" r="9" fill="#f5c451"/>
+      <rect x="32" y="132" width="80" height="34" rx="8" stroke="#f5c451" stroke-width="4"/>
+    </svg>
+    <svg class="slot-machine slot-3" viewBox="0 0 160 210" fill="none">
+      <rect x="20" y="28" width="104" height="158" rx="18" stroke="#f5c451" stroke-width="5"/>
+      <rect x="34" y="56" width="76" height="58" rx="8" stroke="#f5c451" stroke-width="4"/>
+      <rect x="32" y="132" width="80" height="34" rx="8" stroke="#f5c451" stroke-width="4"/>
+    </svg>
+    <svg class="slot-machine slot-4" viewBox="0 0 160 210" fill="none">
+      <rect x="20" y="28" width="104
 
-<div class="background"></div>
-<div class="glow"></div>
-<div class="lights"></div>
-
-<main class="container">
-<section class="card">
-
-  <div class="ruleta">
-    <div class="ruleta-interior">
-      <div class="ruleta-centro"></div>
-    </div>
-  </div>
-
-  <div class="etiqueta">EXPERIENCIA VIP</div>
-
-  <h1>IMPERIO777</h1>
-
-  <div class="linea"></div>
-
-  <h2>¿Querés tu usuario?</h2>
-
-  <p class="descripcion">
-    Escribinos por WhatsApp para consultar
-    cómo crear tu cuenta.
-  </p>
-
-  <p class="bono">
-    Consultá las condiciones de bienvenida.
-  </p>
-
-  <a class="boton"
-     href="https://wa.me/5491165746949?text=Hola%2C%20quiero%20crear%20mi%20usuario%20y%20consultar%20por%20el%20bono%20de%20bienvenida"
-     target="_blank"
-     rel="noopener">
-     <span>☏</span> WHATSAPP
-  </a>
-
-  <div class="pie">IMPERIO777</div>
-
-</section>
-</main>
-
-</body>
-</html>
+  
+  
