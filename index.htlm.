@@ -1,206 +1,349 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bienvenidos a IMPERIO777 | Mak Tub</title>
-  <style>
-    :root {
-      --card-bg: rgba(18, 18, 26, 0.9);
-      --gold: #f5c451;
-      --gold-bright: #ffe28a;
-      --emerald: #25d366;
-      --text: #f5f5f7;
-      --muted: #b5b5c3;
-      --border: rgba(245, 196, 81, 0.3);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 50% 15%, rgba(245, 196, 81, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.18), transparent 45%),
-        linear-gradient(160deg, #07070a 0%, #120f1c 55%, #09090d 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      overflow-x: hidden;
-    }
-
-    .slots-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.15;
-    }
-
-    .slot-machine {
-      position: absolute;
-      width: 170px;
-      filter: drop-shadow(0 0 18px rgba(245, 196, 81, 0.25));
-    }
-
-    .slot-1 { top: 6%; left: -24px; transform: rotate(-12deg); }
-    .slot-2 { top: 14%; right: -28px; transform: rotate(14deg); }
-    .slot-3 { bottom: 8%; left: 6%; transform: rotate(9deg); }
-    .slot-4 { bottom: 10%; right: 5%; transform: rotate(-11deg); }
-
-    .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 26px;
-      text-align: center;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(245, 196, 81, 0.12);
-      border: 1px solid rgba(245, 196, 81, 0.35);
-      color: var(--gold-bright);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .slot-banner { font-size: 2rem; margin-bottom: 10px; }
-
-    h1 {
-      font-size: clamp(1.7rem, 6vw, 2.25rem);
-      line-height: 1.12;
-      font-weight: 800;
-      background: linear-gradient(135deg, #fff5cc 0%, var(--gold) 50%, #d4941a 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.5;
-      margin-bottom: 24px;
-    }
-
-    .perks { display: grid; gap: 10px; text-align: left; margin-bottom: 28px; }
-
-    .perk {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 0.92rem;
-    }
-
-    .cta-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 16px 20px;
-      border-radius: 16px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 1.04rem;
-      color: #07130b;
-      background: linear-gradient(135deg, #48f084 0%, var(--emerald) 100%);
-      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
-    }
-
-    .secondary-link {
-      display: inline-block;
-      margin-top: 16px;
-      color: var(--gold-bright);
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-
-    .footer { margin-top: 22px; font-size: 0.78rem; color: rgba(255, 255, 255, 0.45); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>IMPERIO777 | Casino & Entretenimiento</title>
+<meta name="description" content="IMPERIO777. Slots, deportes en vivo y ruleta. Consultá por WhatsApp.">
+<style>
+:root {
+  --gold:#f5bd42;
+  --gold2:#ffe29a;
+  --black:#080808;
+  --panel:#111111;
+  --white:#f8f5ed;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+a {text-decoration:none;color:inherit}
+header {
+  min-height:76px;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid #76531b;
+  background:#080808;
+}
+.logo {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.logo span {color:white}
+nav {display:flex;gap:25px;align-items:center}
+nav a {
+  font-size:12px;
+  font-weight:bold;
+  transition:.2s;
+}
+nav a:hover {color:var(--gold)}
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(135deg,#ffe18a,#d28b16);
+  color:#090909;
+  font-weight:900;
+  border:1px solid #ffdc75;
+  border-radius:10px;
+  padding:16px 25px;
+  box-shadow:0 0 22px #e8a82b35;
+  transition:.2s;
+}
+.btn:hover {transform:translateY(-3px);filter:brightness(1.1)}
+.btn-small {padding:12px 18px;font-size:13px}
+.hero {
+  min-height:570px;
+  padding:65px 6%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:35px;
+  background:
+    radial-gradient(ellipse at 75% 45%,#71400e55,transparent 55%),
+    linear-gradient(110deg,#080808 40%,#181008);
+  border-bottom:1px solid #644719;
+  overflow:hidden;
+}
+.hero h1 {
+  font-size:clamp(48px,7vw,92px);
+  line-height:.95;
+  color:var(--gold);
+  text-shadow:0 3px 25px #e99d24a0;
+  font-weight:1000;
+}
+.hero h2 {font-size:22px;margin:22px 0;color:white}
+.hero p {color:#d3c7b0;line-height:1.7}
+.features {margin:25px 0}
+.feature {
+  padding:13px 0;
+  border-bottom:1px solid #63491e;
+  font-size:19px;
+  font-weight:bold;
+}
+.feature strong {color:var(--gold)}
+.feature i {font-style:normal;margin-right:12px}
+.hero-art {
+  min-height:390px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.casino-scene {
+  width:min(100%,480px);
+  aspect-ratio:1/1;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(100px,17vw,190px);
+  background:
+    radial-gradient(circle,#4b2b0c 0%,#170f07 48%,#080808 70%);
+  border:2px solid #b27b24;
+  box-shadow:0 0 65px #e8a72c35,inset 0 0 60px #b77c2430;
+}
+.hero-art::after {
+  content:"777";
+  position:absolute;
+  font-size:45px;
+  font-weight:900;
+  color:#ffe09a;
+  text-shadow:0 0 25px #f3b93c;
+  bottom:14%;
+}
+.section {padding:65px 5%}
+.section-title {
+  color:var(--gold);
+  font-size:32px;
+  text-align:center;
+  margin-bottom:12px;
+}
+.section-subtitle {
+  text-align:center;
+  color:#bcb3a4;
+  margin-bottom:35px;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card {
+  background:linear-gradient(145deg,#171717,#090909);
+  border:1px solid #a87928;
+  border-radius:15px;
+  padding:27px 20px;
+  text-align:center;
+  transition:.25s;
+}
+.card:hover {transform:translateY(-5px);box-shadow:0 10px 35px #d18e2630}
+.card-icon {font-size:62px;margin:10px 0 20px}
+.card h3 {color:var(--gold);font-size:22px;margin-bottom:13px}
+.card p {color:#d2c9b9;line-height:1.6;min-height:52px}
+.card .btn {margin-top:22px;padding:11px 22px}
+.benefits {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:35px;
+}
+.benefit {
+  text-align:center;
+  padding:22px 12px;
+  background:#111;
+  border:1px solid #59421c;
+  border-radius:12px;
+}
+.benefit .symbol {font-size:32px;color:var(--gold)}
+.benefit h4 {color:var(--gold);margin:10px 0}
+.benefit p {font-size:13px;color:#ccc;line-height:1.5}
+.bonus {
+  margin:0 5% 55px;
+  padding:35px;
+  border:1px solid var(--gold);
+  border-radius:15px;
+  background:radial-gradient(ellipse at 15% 50%,#63400d66,transparent 55%),#111;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+.bonus h2 {color:var(--gold);font-size:27px;margin-bottom:12px}
+.bonus p {line-height:1.6;color:#ddd}
+.bonus-emoji {font-size:75px}
+.bonus-action {
+  border:1px solid var(--gold);
+  border-radius:12px;
+  padding:22px;
+  text-align:center;
+  min-width:260px;
+}
+.bonus-action p {color:var(--gold);font-weight:bold;margin-top:12px}
+footer {
+  border-top:1px solid #654819;
+  padding:30px 5%;
+  text-align:center;
+  color:#aaa;
+  font-size:12px;
+  line-height:2;
+}
+footer strong {color:var(--gold)}
+footer a {color:var(--gold);margin:0 8px}
+.disclaimer {max-width:850px;margin:15px auto}
+@media(max-width:800px) {
+  header {flex-wrap:wrap;justify-content:center}
+  nav {order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:15px}
+  nav a {font-size:11px}
+  .hero {grid-template-columns:1fr;text-align:center;padding:48px 6%}
+  .hero-art {min-height:260px}
+  .casino-scene {max-width:270px}
+  .features {text-align:left;max-width:420px;margin:25px auto}
+  .cards {grid-template-columns:1fr}
+  .benefits {grid-template-columns:repeat(2,1fr)}
+  .bonus {flex-direction:column;text-align:center}
+  .bonus-action {width:100%;min-width:0}
+}
+@media(max-width:420px) {
+  .logo {font-size:22px}
+  .hero h1 {font-size:51px}
+  .hero h2 {font-size:18px}
+  .feature {font-size:16px}
+  .benefits {grid-template-columns:1fr 1fr}
+  .section-title {font-size:26px}
+}
+</style>
 </head>
 <body>
-  <div class="slots-bg" aria-hidden="true">
-    <svg class="slot-machine slot-1" viewBox="0 0 160 210" fill="none">
-      <rect x="20" y="28" width="104" height="158" rx="18" stroke="#f5c451" stroke-width="5"/>
-      <rect x="34" y="56" width="76" height="58" rx="8" stroke="#f5c451" stroke-width="4"/>
-      <line x1="59" y1="56" x2="59" y2="114" stroke="#f5c451" stroke-width="3"/>
-      <line x1="85" y1="56" x2="85" y2="114" stroke="#f5c451" stroke-width="3"/>
-      <path d="M124 92H138V54" stroke="#f5c451" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="138" cy="48" r="9" fill="#f5c451"/>
-      <rect x="32" y="132" width="80" height="34" rx="8" stroke="#f5c451" stroke-width="4"/>
-    </svg>
-    <svg class="slot-machine slot-2" viewBox="0 0 160 210" fill="none">
-      <rect x="20" y="28" width="104" height="158" rx="18" stroke="#f5c451" stroke-width="5"/>
-      <rect x="34" y="56" width="76" height="58" rx="8" stroke="#f5c451" stroke-width="4"/>
-      <line x1="59" y1="56" x2="59" y2="114" stroke="#f5c451" stroke-width="3"/>
-      <line x1="85" y1="56" x2="85" y2="114" stroke="#f5c451" stroke-width="3"/>
-      <path d="M124 92H138V54" stroke="#f5c451" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="138" cy="48" r="9" fill="#f5c451"/>
-      <rect x="32" y="132" width="80" height="34" rx="8" stroke="#f5c451" stroke-width="4"/>
-    </svg>
-    <svg class="slot-machine slot-3" viewBox="0 0 160 210" fill="none">
-      <rect x="20" y="28" width="104" height="158" rx="18" stroke="#f5c451" stroke-width="5"/>
-      <rect x="34" y="56" width="76" height="58" rx="8" stroke="#f5c451" stroke-width="4"/>
-      <rect x="32" y="132" width="80" height="34" rx="8" stroke="#f5c451" stroke-width="4"/>
-    </svg>
-    <svg class="slot-machine slot-4" viewBox="0 0 160 210" fill="none">
-      <rect x="20" y="28" width="104" height="158" rx="18" stroke="#f5c451" stroke-width="5"/>
-      <rect x="34" y="56" width="76" height="58" rx="8" stroke="#f5c451" stroke-width="4"/>
-      <rect x="32" y="132" width="80" height="34" rx="8" stroke="#f5c451" stroke-width="4"/>
-    </svg>
+
+<header>
+  <a class="logo" href="#inicio">♛ <span>IMPERIO</span>777</a>
+  <nav>
+    <a href="#inicio">INICIO</a>
+    <a href="#slots">SLOTS</a>
+    <a href="#deportes">DEPORTES</a>
+    <a href="#ruleta">RULETA EN VIVO</a>
+    <a href="#bonificaciones">BONIFICACIONES</a>
+  </nav>
+  <a class="btn btn-small whatsapp" href="#bonificaciones">☏ CREAR USUARIO</a>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div>
+    <h1>IMPERIO777</h1>
+    <h2>ENTRÁ AL IMPERIO Y VIVÍ LA EXPERIENCIA</h2>
+    <p>Entretenimiento, emoción y diversión en un solo lugar.</p>
+    <div class="features">
+      <div class="feature"><i>🎰</i> MÁS DE <strong>3500 SLOTS</strong></div>
+      <div class="feature"><i>⚽</i> APUESTAS DEPORTIVAS <strong>EN VIVO</strong></div>
+      <div class="feature"><i>🎡</i> RULETA <strong>EN VIVO</strong></div>
+      <div class="feature"><i>💰</i> <strong>RETIROS EN EL ACTO*</strong></div>
+    </div>
+    <a class="btn whatsapp" href="#bonificaciones">☏ CREAR USUARIO</a>
+    <p style="font-size:12px;margin-top:18px">✦ Atención personalizada por WhatsApp</p>
+  </div>
+  <div class="hero-art">
+    <div class="casino-scene">🎰</div>
+  </div>
+</section>
+
+<section class="section" id="slots">
+  <h2 class="section-title">DESCUBRÍ IMPERIO777</h2>
+  <p class="section-subtitle">Todo el entretenimiento en un solo lugar</p>
+  <div class="cards">
+    <article class="card">
+      <div class="card-icon">🎰</div>
+      <h3>SLOTS</h3>
+      <p>Más de 3500 juegos para descubrir y disfrutar.</p>
+      <a class="btn whatsapp" href="#bonificaciones">VER MÁS</a>
+    </article>
+    <article class="card" id="deportes">
+      <div class="card-icon">⚽</div>
+      <h3>APUESTAS DEPORTIVAS</h3>
+      <p>Deportes y eventos en vivo.</p>
+      <a class="btn whatsapp" href="#bonificaciones">VER MÁS</a>
+    </article>
+    <article class="card" id="ruleta">
+      <div class="card-icon">🎡</div>
+      <h3>RULETA EN VIVO</h3>
+      <p>Conocé la emoción de la ruleta en vivo.</p>
+      <a class="btn whatsapp" href="#bonificaciones">VER MÁS</a>
+    </article>
   </div>
 
-  <main class="card">
-    <div class="badge">🎰 Mak Tub Entretenimiento</div>
-    <div class="slot-banner">🎰 🍀 🎰</div>
-    <h1>Bienvenidos a IMPERIO777</h1>
-    <p class="subtitle">
-      Comunidad de entretenimiento online. Pedí tu acceso y recibí atención directa al instante.
-    </p>
-
-    <div class="perks">
-      <div class="perk">⚡ Activación rápida y personalizada</div>
-      <div class="perk">🎁 Beneficios exclusivos para miembros</div>
-      <div class="perk">🔒 Canal directo sin intermediarios</div>
+  <div class="benefits">
+    <div class="benefit">
+      <div class="symbol">♢</div>
+      <h4>ATENCIÓN</h4>
+      <p>Consultas personalizadas por WhatsApp.</p>
     </div>
+    <div class="benefit">
+      <div class="symbol">⚡</div>
+      <h4>RETIROS*</h4>
+      <p>Consultá tiempos y condiciones de retiro.</p>
+    </div>
+    <div class="benefit">
+      <div class="symbol">◉</div>
+      <h4>ASISTENCIA</h4>
+      <p>Información para nuevos usuarios.</p>
+    </div>
+    <div class="benefit">
+      <div class="symbol">♕</div>
+      <h4>BONIFICACIONES</h4>
+      <p>Consultá las promociones vigentes.</p>
+    </div>
+  </div>
+</section>
 
-    <a
-      class="cta-btn"
-      href="https://wa.me/message/27QGYIQDXERUJ1?text=Hola%20quiero%20mi%20usuario%20%F0%9F%8D%80"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Pedir mi usuario por WhatsApp 🍀
-    </a>
+<section class="bonus" id="bonificaciones">
+  <div class="bonus-emoji">🎁</div>
+  <div>
+    <h2>BONIFICACIONES EXCLUSIVAS</h2>
+    <h3>PARA NUEVOS USUARIOS</h3>
+    <p>Consultá por las promociones y sus condiciones por WhatsApp.</p>
+  </div>
+  <div class="bonus-action">
+    <a class="btn whatsapp" href="#bonificaciones">☏ CREAR USUARIO</a>
+    <p>HOLA QUIERO UN USUARIO<br>CON BONIFICACION</p>
+  </div>
+</section>
+</main>
 
-    <a
-      class="secondary-link"
-      href="https://www.instagram.com/ganaconmaktub/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Ver Instagram @ganaconmaktub
-    </a>
+<footer>
+  <div class="logo">♛ <span>IMPERIO</span>777</div>
+  <p>Entretenimiento para mayores de 18 años.</p>
+  <p class="disclaimer">
+    *Las condiciones, disponibilidad y tiempos de las operaciones deben
+    confirmarse con el operador autorizado. Las promociones están sujetas
+    a términos y condiciones. Jugar implica riesgos económicos.
+    Jugá responsablemente. No apuestes dinero que no puedas permitirte perder.
+  </p>
+  <p>© 2026 IMPERIO777. Todos los derechos reservados.</p>
+</footer>
 
-    <div class="footer">IMPERIO777 · Atención 24/7</div>
-  </main>
+<script>
+const mensaje = "HOLA QUIERO UN USUARIO CON BONIFICACION";
+const whatsapp = "https://wa.me/message/27QGYIQDXERUJ1";
+const destino = whatsapp + "?text=" + encodeURIComponent(mensaje);
+
+document.querySelectorAll(".whatsapp").forEach(boton => {
+  boton.href = destino;
+  boton.target = "_blank";
+  boton.rel = "noopener noreferrer";
+});
+</script>
+
 </body>
 </html>
