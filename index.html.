@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMPERIO777</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:#080706;
+  overflow-x:hidden;
+}
+
+/* FONDO CASINO */
+.background{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  background:
+    linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.85)),
+    url("https://images.unsplash.com/photo-1606167668584-78701c57f13d?auto=format&fit=crop&w=1800&q=85");
+  background-size:cover;
+  background-position:center;
+}
+
+/* LUCES */
+.glow{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 15%,rgba(255,190,70,.18),transparent 40%),
+    radial-gradient(circle at 10% 80%,rgba(160,90,20,.12),transparent 35%);
+}
+
+/* DESTELLOS */
+.lights{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle,#f5d88b 1px,transparent 2px);
+  background-size:90px 90px;
+  opacity:.25;
+  animation:destello 6s linear infinite;
+}
+
+@keyframes destello{
+  to{background-position:90px 90px}
+}
+
+/* CONTENEDOR */
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px 18px;
+}
+
+/* PANEL */
+.card{
+  width:100%;
+  max-width:460px;
+  padding:35px 25px;
+  text-align:center;
+  border-radius:22px;
+  background:rgba(8,8,8,.82);
+  border:1px solid rgba(235,194,102,.5);
+  box-shadow:
+    0 0 45px rgba(0,0,0,.8),
+    0 0 25px rgba(218,166,65,.12);
+  backdrop-filter:blur(12px);
+}
+
+/* RULETA DECORATIVA */
+.ruleta{
+  width:125px;
+  height:125px;
+  margin:0 auto 24px;
+  border-radius:50%;
+  padding:7px;
+  background:linear-gradient(135deg,#fff0a8,#a66c17,#ffe59a);
+  box-shadow:0 0 25px rgba(255,194,70,.3);
+  animation:girar 22s linear infinite;
+}
+
+.ruleta-interior{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  border:4px solid #f7d77c;
+  background:
+    repeating-conic-gradient(
+      #a51d24 0deg 15deg,
+      #151515 15deg 30deg,
+      #c99a36 30deg 45deg
+    );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.ruleta-centro{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff0ae,#b47b22,#5c330b);
+  border:3px solid #fce7a0;
+  box-shadow:0 0 12px #e9bd57;
+}
+
+@keyframes girar{
+  to{transform:rotate(360deg)}
+}
+
+/* MARCA */
+.etiqueta{
+  color:#d9bd78;
+  font-size:11px;
+  letter-spacing:5px;
+  margin-bottom:13px;
+}
+
+h1{
+  font-size:clamp(43px,10vw,68px);
+  font-weight:900;
+  letter-spacing:2px;
+  line-height:1;
+  color:#f4d58a;
+  text-shadow:0 2px 15px rgba(230,180,80,.3);
+}
+
+.linea{
+  width:90px;
+  height:2px;
+  margin:22px auto;
+  background:linear-gradient(90deg,transparent,#e7bd68,transparent);
+}
+
+h2{
+  font-size:24px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+
+.descripcion{
+  font-size:16px;
+  line-height:1.6;
+  color:#dedede;
+  margin-bottom:16px;
+}
+
+.bono{
+  color:#f3d184;
+  font-size:17px;
+  font-weight:bold;
+  margin-bottom:28px;
+}
+
+/* WHATSAPP */
+.boton{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:100%;
+  padding:19px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#29df70,#079e46);
+  color:white;
+  text-decoration:none;
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:1px;
+  box-shadow:0 7px 25px rgba(37,211,102,.28);
+  animation:latido 2.8s ease-in-out infinite;
+}
+
+@keyframes latido{
+  50%{box-shadow:0 7px 35px rgba(37,211,102,.55)}
+}
+
+.boton span{
+  font-size:28px;
+}
+
+.pie{
+  margin-top:23px;
+  font-size:11px;
+  letter-spacing:4px;
+  color:#a99a7c;
+}
+
+@media(max-width:480px){
+  .card{padding:30px 20px}
+  h2{font-size:21px}
+  .descripcion{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow"></div>
+<div class="lights"></div>
+
+<main class="container">
+<section class="card">
+
+  <div class="ruleta">
+    <div class="ruleta-interior">
+      <div class="ruleta-centro"></div>
+    </div>
+  </div>
+
+  <div class="etiqueta">EXPERIENCIA VIP</div>
+
+  <h1>IMPERIO777</h1>
+
+  <div class="linea"></div>
+
+  <h2>¿Querés tu usuario?</h2>
+
+  <p class="descripcion">
+    Escribinos por WhatsApp para consultar
+    cómo crear tu cuenta.
+  </p>
+
+  <p class="bono">
+    Consultá las condiciones de bienvenida.
+  </p>
+
+  <a class="boton"
+     href="https://wa.me/5491165746949?text=Hola%2C%20quiero%20crear%20mi%20usuario%20y%20consultar%20por%20el%20bono%20de%20bienvenida"
+     target="_blank"
+     rel="noopener">
+     <span>☏</span> WHATSAPP
+  </a>
+
+  <div class="pie">IMPERIO777</div>
+
+</section>
+</main>
+
+</body>
+</html>
